@@ -13,6 +13,11 @@
       "type": ["boolean", "null"],
       "description": "No effect - reserved for use in sub-charting"
     },
+    "driverName": {
+      "type": "string",
+      "description": "Name of the CSI driver",
+      "default": "ebs.csi.aws.com"
+    },
     "additionalDaemonSets": {
       "type": ["object", "null"],
       "additionalProperties": false,

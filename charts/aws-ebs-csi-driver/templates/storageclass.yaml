@@ -10,6 +10,6 @@ metadata:
   {{- with .labels }}
   labels: {{- . | toYaml | trim | nindent 4 }}
   {{- end }}
-provisioner: ebs.csi.aws.com
+provisioner: {{ $.Values.driverName }}
 {{ omit (dict "volumeBindingMode" "WaitForFirstConsumer" | merge .) "name" "annotations" "labels" | toYaml }}
 {{- end }}

@@ -71,6 +71,9 @@ spec:
           args:
             - node
             - --endpoint=$(CSI_ENDPOINT)
+            {{- with .Values.driverName }}
+            - --driver-name={{ . }}
+            {{- end }}
             {{- with .Values.node.reservedVolumeAttachments }}
             - --reserved-volume-attachments={{ . }}
             {{- end }}
@@ -78,7 +81,7 @@ spec:
             - --http-endpoint=0.0.0.0:3302
             {{- end}}
             {{- with .Values.node.kubeletPath }}
-            - --csi-mount-point-prefix={{ . }}/plugins/kubernetes.io/csi/ebs.csi.aws.com/
+            - --csi-mount-point-prefix={{ . }}/plugins/kubernetes.io/csi/{{ $.Values.driverName }}/
             {{- end}}
             {{- with .Values.node.volumeAttachLimit }}
             - --volume-attach-limit={{ . }}
