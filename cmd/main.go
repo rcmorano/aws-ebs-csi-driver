@@ -157,7 +157,9 @@ func main() {
 		// We need to do this as early as possible because some metadata sources (metadata-labeler)
 		// use the driver name, and thus we need the name to be initialized before running metadata.
 		driverName := "ebs.csi.aws.com"
-		if plugin != nil {
+		if options.DriverName != "" {
+			driverName = options.DriverName
+		} else if plugin != nil {
 			if pluginDriverName := plugin.GetDriverName(); pluginDriverName != "" {
 				driverName = pluginDriverName
 			}
