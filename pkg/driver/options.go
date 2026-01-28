@@ -109,7 +109,7 @@ type Options struct {
 
 func (o *Options) AddFlags(f *flag.FlagSet) {
 	f.StringVar(&o.Kubeconfig, "kubeconfig", "", "Absolute path to a kubeconfig file. The default is the empty string, which causes the in-cluster config to be used")
-	f.StringVar(&o.DriverName, "driver-name", "", "Name of the CSI driver (default: ebs.csi.aws.com)")
+	f.StringVar(&o.DriverName, "driver-name", "", "Name of the CSI driver (if not set, defaults to ebs.csi.aws.com, or can be overridden by plugin)")
 
 	// Server options
 	f.StringVar(&o.Endpoint, "endpoint", DefaultCSIEndpoint, "Endpoint for the CSI driver server")
