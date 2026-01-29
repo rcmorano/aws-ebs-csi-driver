@@ -76,6 +76,9 @@ spec:
           args:
             - controller
             - --endpoint=$(CSI_ENDPOINT)
+            {{- with .Values.driverName }}
+            - --driver-name={{ . }}
+            {{- end }}
             {{- if .Values.controller.extraVolumeTags }}
               {{- include "aws-ebs-csi-driver.extra-volume-tags" . | nindent 12 }}
             {{- end }}

@@ -44,6 +44,9 @@ func TestAddFlags(t *testing.T) {
 	if err := f.Set("enable-otel-tracing", "true"); err != nil {
 		t.Errorf("error setting enable-otel-tracing: %v", err)
 	}
+	if err := f.Set("driver-name", "custom.ebs.csi.aws.com"); err != nil {
+		t.Errorf("error setting driver-name: %v", err)
+	}
 	if err := f.Set("extra-tags", "key1=value1,key2=value2"); err != nil {
 		t.Errorf("error setting extra-tags: %v", err)
 	}
@@ -93,6 +96,9 @@ func TestAddFlags(t *testing.T) {
 	}
 	if !o.EnableOtelTracing {
 		t.Error("unexpected EnableOtelTracing: got false, want true")
+	}
+	if o.DriverName != "custom.ebs.csi.aws.com" {
+		t.Errorf("unexpected DriverName: got %s, want custom.ebs.csi.aws.com", o.DriverName)
 	}
 	if len(o.ExtraTags) != 2 || o.ExtraTags["key1"] != "value1" || o.ExtraTags["key2"] != "value2" {
 		t.Errorf("unexpected ExtraTags: got %v, want map[key1:value1 key2:value2]", o.ExtraTags)
